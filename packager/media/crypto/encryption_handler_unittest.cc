@@ -45,7 +45,6 @@ using ::testing::ByMove;
 using ::testing::Combine;
 using ::testing::DoAll;
 using ::testing::ElementsAre;
-using ::testing::Invoke;
 using ::testing::Mock;
 using ::testing::Return;
 using ::testing::SetArgPointee;
@@ -574,7 +573,7 @@ INSTANTIATE_TEST_CASE_P(SubsampleTestCases,
 TEST_P(EncryptionHandlerSubsampleTest, SubsampleTest) {
   std::unique_ptr<MockAesCryptor> mock_encryptor(new MockAesCryptor);
   EXPECT_CALL(*mock_encryptor, CryptInternal(_, _, _, _))
-      .WillRepeatedly(Invoke(MockEncrypt));
+      .WillRepeatedly(MockEncrypt);
   ASSERT_TRUE(mock_encryptor->SetIv(
       std::vector<uint8_t>(std::begin(kIv), std::end(kIv))));
 

@@ -432,8 +432,8 @@ TEST_F(SimpleHlsNotifierTest, NotifyEncryptionUpdateIdentityKey) {
   const std::vector<uint8_t> dummy_pssh_data(10, 'p');
 
   std::string expected_key_uri_base64;
-  absl::Base64Escape(std::string(key_id.begin(), key_id.end()),
-                     &expected_key_uri_base64);
+  expected_key_uri_base64 =
+      absl::Base64Escape(std::string(key_id.begin(), key_id.end()));
 
   EXPECT_CALL(*mock_media_playlist,
               AddEncryptionInfo(
@@ -878,12 +878,12 @@ TEST_P(WidevineSimpleHlsNotifierTest, NotifyEncryptionUpdate) {
       R"({"key_ids":["11223344112233441122334411223344"],)"
       R"("provider":"someprovider","content_id":"Y29udGVudGlk"})";
   std::string expected_json_base64;
-  absl::Base64Escape(kExpectedJson, &expected_json_base64);
+  expected_json_base64 = absl::Base64Escape(kExpectedJson);
 
   std::string expected_pssh_base64;
   const std::vector<uint8_t> pssh_box = pssh_builder.CreateBox();
-  absl::Base64Escape(std::string(pssh_box.begin(), pssh_box.end()),
-                     &expected_pssh_base64);
+  expected_pssh_base64 =
+      absl::Base64Escape(std::string(pssh_box.begin(), pssh_box.end()));
 
   EXPECT_CALL(*mock_media_playlist,
               AddEncryptionInfo(
@@ -924,7 +924,7 @@ TEST_P(WidevineSimpleHlsNotifierTest, NotifyEncryptionUpdateNoKeyidsInPssh) {
       R"({"key_ids":["11223344112233441122334411223344"],)"
       R"("provider":"someprovider","content_id":"Y29udGVudGlk"})";
   std::string expected_json_base64;
-  absl::Base64Escape(kExpectedJson, &expected_json_base64);
+  expected_json_base64 = absl::Base64Escape(kExpectedJson);
 
   media::PsshBoxBuilder pssh_builder;
   pssh_builder.set_pssh_data(pssh_data);
@@ -933,8 +933,8 @@ TEST_P(WidevineSimpleHlsNotifierTest, NotifyEncryptionUpdateNoKeyidsInPssh) {
 
   std::string expected_pssh_base64;
   const std::vector<uint8_t> pssh_box = pssh_builder.CreateBox();
-  absl::Base64Escape(std::string(pssh_box.begin(), pssh_box.end()),
-                     &expected_pssh_base64);
+  expected_pssh_base64 =
+      absl::Base64Escape(std::string(pssh_box.begin(), pssh_box.end()));
 
   EXPECT_CALL(*mock_media_playlist,
               AddEncryptionInfo(
@@ -1008,12 +1008,12 @@ TEST_P(WidevineSimpleHlsNotifierTest, MultipleKeyIdsNoContentIdInPssh) {
       R"("11111111111111111111111111111111"],)"
       R"("provider":"someprovider"})";
   std::string expected_json_base64;
-  absl::Base64Escape(kExpectedJson, &expected_json_base64);
+  expected_json_base64 = absl::Base64Escape(kExpectedJson);
 
   std::string expected_pssh_base64;
   const std::vector<uint8_t> pssh_box = pssh_builder.CreateBox();
-  absl::Base64Escape(std::string(pssh_box.begin(), pssh_box.end()),
-                     &expected_pssh_base64);
+  expected_pssh_base64 =
+      absl::Base64Escape(std::string(pssh_box.begin(), pssh_box.end()));
 
   EXPECT_CALL(*mock_media_playlist,
               AddEncryptionInfo(
@@ -1065,8 +1065,8 @@ TEST_P(WidevineSimpleHlsNotifierTest, CencEncryptionScheme) {
 
   std::string expected_pssh_base64;
   const std::vector<uint8_t> pssh_box = {'p', 's', 's', 'h'};
-  absl::Base64Escape(std::string(pssh_box.begin(), pssh_box.end()),
-                     &expected_pssh_base64);
+  expected_pssh_base64 =
+      absl::Base64Escape(std::string(pssh_box.begin(), pssh_box.end()));
 
   EXPECT_CALL(*mock_media_playlist,
               AddEncryptionInfo(
@@ -1105,7 +1105,7 @@ TEST_P(WidevineSimpleHlsNotifierTest, NotifyEncryptionUpdateEmptyIv) {
       R"({"key_ids":["11223344112233441122334411223344"],)"
       R"("provider":"someprovider","content_id":"Y29udGVudGlk"})";
   std::string expected_json_base64;
-  absl::Base64Escape(kExpectedJson, &expected_json_base64);
+  expected_json_base64 = absl::Base64Escape(kExpectedJson);
 
   media::PsshBoxBuilder pssh_builder;
   pssh_builder.set_pssh_data(pssh_data);
@@ -1132,7 +1132,7 @@ TEST_P(WidevineSimpleHlsNotifierTest, NotifyEncryptionUpdateEmptyIv) {
   std::vector<uint8_t> pssh_as_vec = pssh_builder.CreateBox();
   std::string pssh_in_string(pssh_as_vec.begin(), pssh_as_vec.end());
   std::string base_64_encoded_pssh;
-  absl::Base64Escape(pssh_in_string, &base_64_encoded_pssh);
+  base_64_encoded_pssh = absl::Base64Escape(pssh_in_string);
   LOG(INFO) << base_64_encoded_pssh;
 
   std::vector<uint8_t> empty_iv;

@@ -23,7 +23,6 @@
 
 using testing::_;
 using testing::Eq;
-using testing::Invoke;
 using testing::MockFunction;
 using testing::Return;
 using testing::StrEq;
@@ -53,11 +52,11 @@ TEST(CallbackFileTest, ReadSatisfied) {
   const size_t size = kSizeLessThanBufferSize;
 
   EXPECT_CALL(mock_read_func, Call(StrEq(kBufferLabel), _, size))
-      .WillOnce(WithArgs<1, 2>(Invoke([](void* buffer, uint64_t size) {
+      .WillOnce(WithArgs<1, 2>([](void* buffer, uint64_t size) {
         size_t size_to_copy = std::min(static_cast<size_t>(size), kBufferSize);
         memcpy(buffer, kBuffer, size_to_copy);
         return size_to_copy;
-      })));
+      }));
 
   std::unique_ptr<File, FileCloser> reader(File::Open(file_name.c_str(), "r"));
   ASSERT_TRUE(reader);
@@ -78,11 +77,11 @@ TEST(CallbackFileTest, ReadNotSatisfied) {
   const size_t size = kSizeLargerThanBufferSize;
 
   EXPECT_CALL(mock_read_func, Call(StrEq(kBufferLabel), _, size))
-      .WillOnce(WithArgs<1, 2>(Invoke([](void* buffer, uint64_t size) {
+      .WillOnce(WithArgs<1, 2>([](void* buffer, uint64_t size) {
         size_t size_to_copy = std::min(static_cast<size_t>(size), kBufferSize);
         memcpy(buffer, kBuffer, size_to_copy);
         return size_to_copy;
-      })));
+      }));
 
   std::unique_ptr<File, FileCloser> reader(File::Open(file_name.c_str(), "r"));
   ASSERT_TRUE(reader);
@@ -101,11 +100,11 @@ TEST(CallbackFileTest, ReadFailed) {
       File::MakeCallbackFileName(callback_params, kBufferLabel);
 
   EXPECT_CALL(mock_read_func, Call(StrEq(kBufferLabel), _, _))
-      .WillOnce(WithArgs<1, 2>(Invoke([](void* buffer, uint64_t size) {
+      .WillOnce(WithArgs<1, 2>([](void* buffer, uint64_t size) {
         UNUSED(buffer);
         UNUSED(size);
         return kFileError;
-      })));
+      }));
 
   std::unique_ptr<File, FileCloser> reader(File::Open(file_name.c_str(), "r"));
   ASSERT_TRUE(reader);

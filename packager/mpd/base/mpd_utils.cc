@@ -415,8 +415,8 @@ Element GenerateMarlinContentIds(const std::string& key_id) {
 
 Element GenerateCencPsshElement(const std::string& pssh) {
   std::string base64_encoded_pssh;
-  absl::Base64Escape(std::string_view(pssh.data(), pssh.size()),
-                     &base64_encoded_pssh);
+  base64_encoded_pssh =
+      absl::Base64Escape(std::string_view(pssh.data(), pssh.size()));
   Element cenc_pssh;
   cenc_pssh.name = kPsshElementName;
   cenc_pssh.content = base64_encoded_pssh;
@@ -432,10 +432,8 @@ Element GenerateMsprProElement(const std::string& pssh) {
 
   const std::vector<uint8_t>* p_pssh = &b->pssh_data();
   std::string base64_encoded_mspr;
-  absl::Base64Escape(
-      std::string_view(reinterpret_cast<const char*>(p_pssh->data()),
-                       p_pssh->size()),
-      &base64_encoded_mspr);
+  base64_encoded_mspr = absl::Base64Escape(std::string_view(
+      reinterpret_cast<const char*>(p_pssh->data()), p_pssh->size()));
   Element mspr_pro;
   mspr_pro.name = kMsproElementName;
   mspr_pro.content = base64_encoded_mspr;

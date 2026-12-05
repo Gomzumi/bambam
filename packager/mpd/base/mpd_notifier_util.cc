@@ -57,7 +57,7 @@ ContentType GetContentType(const MediaInfo& media_info) {
 std::string Uint8VectorToBase64(const std::vector<uint8_t>& input) {
   std::string output;
   std::string input_in_string(input.begin(), input.end());
-  absl::Base64Escape(input_in_string, &output);
+  output = absl::Base64Escape(input_in_string);
   return output;
 }
 

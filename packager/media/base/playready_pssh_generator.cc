@@ -124,11 +124,10 @@ Status GeneratePlayReadyPsshData(const std::vector<uint8_t>& key_id,
       std::string(encrypted_key_id.begin(), encrypted_key_id.end())
           .substr(0, 8);
   std::string base64_checksum;
-  absl::Base64Escape(checksum, &base64_checksum);
+  base64_checksum = absl::Base64Escape(checksum);
   std::string base64_key_id;
-  absl::Base64Escape(
-      std::string(key_id_converted.begin(), key_id_converted.end()),
-      &base64_key_id);
+  base64_key_id = absl::Base64Escape(
+      std::string(key_id_converted.begin(), key_id_converted.end()));
 
   std::string playready_header;
 

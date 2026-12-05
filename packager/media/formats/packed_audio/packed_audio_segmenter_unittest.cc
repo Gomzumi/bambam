@@ -28,7 +28,6 @@ using ::testing::_;
 using ::testing::ByMove;
 using ::testing::DoAll;
 using ::testing::ElementsAreArray;
-using ::testing::Invoke;
 using ::testing::Return;
 using ::testing::SetArgPointee;
 using ::testing::Test;
@@ -194,10 +193,10 @@ TEST_F(PackedAudioSegmenterTest, AacAddSample) {
                   kTimestampOwnerIdentifier,
                   std::string(std::begin(kScaledPts1), std::end(kScaledPts1))));
   EXPECT_CALL(*mock_id3_tag, WriteToBuffer(_))
-      .WillOnce(Invoke([](BufferWriter* buffer) {
+      .WillOnce([](BufferWriter* buffer) {
         buffer->AppendString(kSegment1Data);
         return true;
-      }));
+      });
   EXPECT_CALL(segmenter_, CreateId3Tag())
       .WillOnce(Return(ByMove(std::move(mock_id3_tag))));
 
@@ -223,10 +222,10 @@ TEST_F(PackedAudioSegmenterTest, TruncateLargeTimestamp) {
                               std::string(std::begin(kTruncatedScaledLargePts),
                                           std::end(kTruncatedScaledLargePts))));
   EXPECT_CALL(*mock_id3_tag, WriteToBuffer(_))
-      .WillOnce(Invoke([](BufferWriter* buffer) {
+      .WillOnce([](BufferWriter* buffer) {
         buffer->AppendString(kSegment1Data);
         return true;
-      }));
+      });
   EXPECT_CALL(segmenter_, CreateId3Tag())
       .WillOnce(Return(ByMove(std::move(mock_id3_tag))));
 
@@ -240,10 +239,10 @@ TEST_F(PackedAudioSegmenterTest, Ac3AddSample) {
   std::unique_ptr<MockId3Tag> mock_id3_tag(new MockId3Tag);
   EXPECT_CALL(*mock_id3_tag, AddPrivateFrame(kTimestampOwnerIdentifier, _));
   EXPECT_CALL(*mock_id3_tag, WriteToBuffer(_))
-      .WillOnce(Invoke([](BufferWriter* buffer) {
+      .WillOnce([](BufferWriter* buffer) {
         buffer->AppendString(kSegment1Data);
         return true;
-      }));
+      });
   EXPECT_CALL(segmenter_, CreateId3Tag())
       .WillOnce(Return(ByMove(std::move(mock_id3_tag))));
 
@@ -257,10 +256,10 @@ TEST_F(PackedAudioSegmenterTest, Ac3AddSampleTwice) {
   std::unique_ptr<MockId3Tag> mock_id3_tag(new MockId3Tag);
   EXPECT_CALL(*mock_id3_tag, AddPrivateFrame(kTimestampOwnerIdentifier, _));
   EXPECT_CALL(*mock_id3_tag, WriteToBuffer(_))
-      .WillOnce(Invoke([](BufferWriter* buffer) {
+      .WillOnce([](BufferWriter* buffer) {
         buffer->AppendString(kSegment1Data);
         return true;
-      }));
+      });
   EXPECT_CALL(segmenter_, CreateId3Tag())
       .WillOnce(Return(ByMove(std::move(mock_id3_tag))));
 
@@ -279,10 +278,10 @@ TEST_F(PackedAudioSegmenterTest, Ac3AddSampleTwiceWithFinalize) {
                   kTimestampOwnerIdentifier,
                   std::string(std::begin(kScaledPts1), std::end(kScaledPts1))));
   EXPECT_CALL(*mock_id3_tag, WriteToBuffer(_))
-      .WillOnce(Invoke([](BufferWriter* buffer) {
+      .WillOnce([](BufferWriter* buffer) {
         buffer->AppendString(kSegment1Data);
         return true;
-      }));
+      });
   EXPECT_CALL(segmenter_, CreateId3Tag())
       .WillOnce(Return(ByMove(std::move(mock_id3_tag))));
 
@@ -296,10 +295,10 @@ TEST_F(PackedAudioSegmenterTest, Ac3AddSampleTwiceWithFinalize) {
                   kTimestampOwnerIdentifier,
                   std::string(std::begin(kScaledPts2), std::end(kScaledPts2))));
   EXPECT_CALL(*mock_id3_tag2, WriteToBuffer(_))
-      .WillOnce(Invoke([](BufferWriter* buffer) {
+      .WillOnce([](BufferWriter* buffer) {
         buffer->AppendString(kSegment2Data);
         return true;
-      }));
+      });
   EXPECT_CALL(segmenter_, CreateId3Tag())
       .WillOnce(Return(ByMove(std::move(mock_id3_tag2))));
 

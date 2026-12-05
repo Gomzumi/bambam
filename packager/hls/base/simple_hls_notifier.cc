@@ -87,7 +87,7 @@ bool IsPlayReadySystemId(const std::vector<uint8_t>& system_id) {
 std::string Base64EncodeData(const std::string& prefix,
                              const std::string& data) {
   std::string data_base64;
-  absl::Base64Escape(data, &data_base64);
+  data_base64 = absl::Base64Escape(data);
   return prefix + data_base64;
 }
 

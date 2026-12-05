@@ -272,7 +272,7 @@ bool TtmlGenerator::ConvertFragmentToXml(
   } else if (!body.image.empty()) {
     std::string image_data(body.image.begin(), body.image.end());
     std::string base64_data;
-    absl::Base64Escape(image_data, &base64_data);
+    base64_data = absl::Base64Escape(image_data);
     std::string id = "img_" + std::to_string(++*image_count);
 
     xml::XmlNode image_xml("smpte:image");

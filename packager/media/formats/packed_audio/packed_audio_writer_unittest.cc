@@ -33,7 +33,6 @@ using ::testing::Bool;
 using ::testing::ElementsAre;
 using ::testing::Eq;
 using ::testing::Field;
-using ::testing::Invoke;
 using ::testing::Ref;
 using ::testing::Return;
 using ::testing::WithParamInterface;
@@ -169,11 +168,11 @@ TEST_P(PackedAudioWriterTest, OneSegment) {
   EXPECT_CALL(*mock_segmenter_ptr_, TimescaleScale())
       .WillRepeatedly(Return(kMockTimescaleScale));
   EXPECT_CALL(*mock_segmenter_ptr_, FinalizeSegment())
-      .WillOnce(Invoke([this, &kMockSegmentData]() {
+      .WillOnce([this, &kMockSegmentData]() {
         this->mock_segmenter_ptr_->segment_buffer()->AppendString(
             kMockSegmentData);
         return Status::OK;
-      }));
+      });
   ASSERT_OK(Input(kInput)->Dispatch(std::move(segment_stream_data)));
 
   const bool kHasInitRange = true;
@@ -235,16 +234,16 @@ TEST_P(PackedAudioWriterTest, TwoSegments) {
   EXPECT_CALL(*mock_segmenter_ptr_, TimescaleScale())
       .WillRepeatedly(Return(kMockTimescaleScale));
   EXPECT_CALL(*mock_segmenter_ptr_, FinalizeSegment())
-      .WillOnce(Invoke([this, &kMockSegment1Data]() {
+      .WillOnce([this, &kMockSegment1Data]() {
         this->mock_segmenter_ptr_->segment_buffer()->AppendString(
             kMockSegment1Data);
         return Status::OK;
-      }))
-      .WillOnce(Invoke([this, &kMockSegment2Data]() {
+      })
+      .WillOnce([this, &kMockSegment2Data]() {
         this->mock_segmenter_ptr_->segment_buffer()->AppendString(
             kMockSegment2Data);
         return Status::OK;
-      }));
+      });
   ASSERT_OK(Input(kInput)->Dispatch(std::move(segment1_stream_data)));
   ASSERT_OK(Input(kInput)->Dispatch(std::move(segment2_stream_data)));
 

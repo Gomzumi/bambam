@@ -20,7 +20,6 @@
 #include <packager/media/base/mock_aes_cryptor.h>
 
 using ::testing::_;
-using ::testing::Invoke;
 using ::testing::Return;
 
 namespace {
@@ -82,14 +81,14 @@ TEST_P(AesPatternCryptorVerificationTest, PatternTest) {
   }
 
   ON_CALL(*mock_cryptor_, CryptInternal(_, _, _, _))
-      .WillByDefault(Invoke([](const uint8_t* text, size_t text_size,
-                               uint8_t* crypt_text, size_t* crypt_text_size) {
+      .WillByDefault([](const uint8_t* text, size_t text_size,
+                        uint8_t* crypt_text, size_t* crypt_text_size) {
         *crypt_text_size = text_size;
         for (size_t i = 0; i < text_size; ++i) {
           *crypt_text++ = *text++ + 0x10;
         }
         return true;
-      }));
+      });
 
   std::vector<uint8_t> crypt_text;
   ASSERT_TRUE(pattern_cryptor_.Crypt(text, &crypt_text));

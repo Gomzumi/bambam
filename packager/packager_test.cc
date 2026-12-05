@@ -24,7 +24,6 @@
 
 using testing::_;
 using testing::HasSubstr;
-using testing::Invoke;
 using testing::MockFunction;
 using testing::Return;
 using testing::ReturnArg;
@@ -251,10 +250,9 @@ TEST_F(PackagerTest, ReadFromBuffer) {
   FILE* file_ptr = fopen(file_name.c_str(), "rb");
   ASSERT_TRUE(file_ptr);
   EXPECT_CALL(mock_read_func, Call(StrEq(file_name), _, _))
-      .WillRepeatedly(
-          WithArgs<1, 2>(Invoke([file_ptr](void* buffer, uint64_t size) {
-            return fread(buffer, sizeof(char), size, file_ptr);
-          })));
+      .WillRepeatedly(WithArgs<1, 2>([file_ptr](void* buffer, uint64_t size) {
+        return fread(buffer, sizeof(char), size, file_ptr);
+      }));
 
   Packager packager;
   ASSERT_EQ(Status::OK,

@@ -116,7 +116,7 @@ const uint8_t kClassicAssetIdBytes[] = {0x80, 0x03, 0x8c, 0xd9};
 
 std::string Base64Encode(const std::string& input) {
   std::string output;
-  absl::Base64Escape(input, &output);
+  output = absl::Base64Escape(input);
   return output;
 }
 

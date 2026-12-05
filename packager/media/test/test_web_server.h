@@ -74,8 +74,7 @@ class TestWebServer {
 
   static void HandleEvent(struct mg_connection* connection,
                           int event,
-                          void* event_data,
-                          void* callback_data);
+                          void* event_data);
 
   bool HandleStatus(struct mg_http_message* message,
                     struct mg_connection* connection);

@@ -12,9 +12,15 @@ set(RENAME_ZCONF OFF)
 
 # Skip the building of zlib example apps and tests.
 set(ZLIB_BUILD_EXAMPLES OFF)
+set(ZLIB_BUILD_TESTING OFF)
+
+# Only build the static library.
+set(ZLIB_BUILD_SHARED OFF)
+set(ZLIB_BUILD_STATIC ON)
 
 # Don't install anything.
 set(SKIP_INSTALL_ALL ON)
+set(ZLIB_INSTALL OFF)
 
 # With these set in scope of this folder, load the library's own CMakeLists.txt.
 add_subdirectory(source)

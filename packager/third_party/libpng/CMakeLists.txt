@@ -23,7 +23,9 @@ set(SKIP_INSTALL_ALL ON)
 set(ZLIB_FOUND TRUE)
 set(ZLIB_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../zlib/source/")
 set(ZLIB_LIBRARY zlibstatic)
-add_library(ZLIB::ZLIB ALIAS zlibstatic)
+if(NOT TARGET ZLIB::ZLIB)
+  add_library(ZLIB::ZLIB ALIAS zlibstatic)
+endif()
 
 # Tell libpng where to find libm on Linux (-lm).
 set(M_LIBRARY m)

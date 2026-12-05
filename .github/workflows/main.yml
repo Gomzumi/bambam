@@ -10,15 +10,15 @@ on:
 
 jobs:
   build-linux:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     container:
-      image: alpine:3.20
+      image: alpine:3.24
     steps:
       - name: Install build tools
         run: |
           apk add --no-cache build-base cmake ninja git python3 curl bash linux-headers
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           submodules: recursive
@@ -40,7 +40,7 @@ jobs:
           file "$BIN"
           "$BIN" --version
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: packager-linux-x64
           path: build/packager/packager
@@ -50,7 +50,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           submodules: recursive
@@ -74,7 +74,7 @@ jobs:
           & $bin.FullName --version
           "BIN_PATH=$($bin.FullName)" >> $env:GITHUB_OUTPUT
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: packager-windows-x64
           path: ${{ steps.find.outputs.BIN_PATH }}
@@ -87,19 +87,19 @@ jobs:
       contents: write
     steps:
       - name: Download Linux artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: packager-linux-x64
           path: release-assets
       - name: Download Windows artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: packager-windows-x64
           path: release-assets-win
       - name: Rename Windows binary
         run: mv release-assets-win/packager.exe release-assets/packager.exe
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ inputs.tag }}
           name: ${{ inputs.tag }}

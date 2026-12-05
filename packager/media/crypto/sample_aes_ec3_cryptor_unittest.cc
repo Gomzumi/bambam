@@ -17,7 +17,6 @@
 #include <packager/media/base/mock_aes_cryptor.h>
 
 using ::testing::_;
-using ::testing::Invoke;
 using ::testing::Return;
 
 namespace shaka {
@@ -57,14 +56,14 @@ TEST_F(SampleAesEc3CryptorTest, Crypt) {
       0x33, 0x34, 0x35, 0x36};
 
   EXPECT_CALL(*mock_cryptor_, CryptInternal(_, _, _, _))
-      .WillRepeatedly(Invoke([](const uint8_t* text, size_t text_size,
-                                uint8_t* crypt_text, size_t* crypt_text_size) {
+      .WillRepeatedly([](const uint8_t* text, size_t text_size,
+                         uint8_t* crypt_text, size_t* crypt_text_size) {
         *crypt_text_size = text_size;
         for (size_t i = 0; i < text_size; ++i) {
           *crypt_text++ = *text++ + 0x40;
         }
         return true;
-      }));
+      });
 
   const std::vector<uint8_t> expected_crypt_text = {
       // First syncframe with 20 bytes.
